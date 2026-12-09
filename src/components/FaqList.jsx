@@ -2,7 +2,7 @@ import { useState } from "react";
 import { faqs } from "../data";
 
 export default function FaqList({ items = faqs }) {
-  const [open, setOpen] = useState(0);
+  const [open, setOpen] = useState(-1);
 
   return (
     <div className="faq">

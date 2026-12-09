@@ -1,6 +1,6 @@
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
-import { areas, owner, steps } from "../data";
+import ProcessPath from "../components/ProcessPath";
+import { areas, email, media, owner, phone, phoneDisplay, promises } from "../data";
 
 export default function About() {
   useEffect(() => {
@@ -9,78 +9,70 @@ export default function About() {
 
   return (
     <>
-      <header className="page-hero">
-        <div className="wrap about-hero">
-          <div>
-            <p className="eyebrow">За X HOME</p>
-            <h1>Стойност, която остава.</h1>
-            <p className="lede">
-              Стремим се не просто към резултат, а към стойност, която остава. При нас няма бързи
-              компромиси, а добре обмислени решения с устойчивост във времето.
+      <header className="founder">
+        <div className="wrap founder-grid">
+          <div className="founder-copy">
+            <p className="eyebrow">Собственик</p>
+            <h1>
+              Сердар
+              <em>Бойков</em>
+            </h1>
+            <p className="founder-lead">
+              Един отговорник за целия обект — от огледа до предаването.
             </p>
+            <ul className="founder-points">
+              <li>
+                <span>01</span>Качество
+              </li>
+              <li>
+                <span>02</span>Срок
+              </li>
+              <li>
+                <span>03</span>Гаранция
+              </li>
+            </ul>
+            <div className="founder-contact">
+              <a className="founder-phone" href={`tel:${phone}`}>
+                {phoneDisplay}
+              </a>
+              <a className="founder-mail" href={`mailto:${email}`}>
+                {email}
+              </a>
+            </div>
           </div>
-          <img src="/images/house.jpg" alt="Фасада на къща след ремонт" />
+          <figure className="founder-photo">
+            <img src={media("serdar.jpg?v=3")} alt={`${owner} на обект`} />
+          </figure>
         </div>
       </header>
 
-      <section className="section">
-        <div className="wrap about-split">
-          <div>
-            <p className="eyebrow">{owner}</p>
-            <h2>Собственикът, с когото говорите, е и човекът, който държи обекта.</h2>
-          </div>
-          <div className="value-copy">
-            <p>
-              Работим с желание и мотивация – не просто да свършим работа, а да създадем пространство,
-              в което бихме искали да живеем или инвестираме самите ние.
-            </p>
-            <p>
-              Подбираме качествени материали, работим с доверени партньори и обръщаме внимание на
-              малките неща. Пазим и умножаваме вашата инвестиция.
-            </p>
-            <p>
-              Ако вече имате интериорен дизайнер, изпълняваме проекта му прецизно. Ако нямате –
-              свързваме ви с хора, с които работим отдавна.
-            </p>
-          </div>
+      <section className="section founder-story">
+        <div className="wrap founder-values">
+          {promises.map((item, index) => (
+            <article key={item.title}>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <h2>{item.title}</h2>
+              <p>{item.text}</p>
+            </article>
+          ))}
         </div>
       </section>
 
-      <section className="section section-tight">
+      <section className="region">
         <div className="wrap">
           <p className="eyebrow">Къде работим</p>
-          <ul className="areas">
-            {areas.map((area) => (
-              <li key={area}>{area}</li>
-            ))}
-          </ul>
+          <ol className="region-track">
+            {areas
+              .filter((area) => area !== "региона")
+              .map((area) => (
+                <li key={area}>{area}</li>
+              ))}
+          </ol>
+          <p className="region-note">и региона около тях</p>
         </div>
       </section>
 
-      <section className="process">
-        <div className="wrap">
-          <div className="section-head light">
-            <p className="eyebrow">Как работим</p>
-            <div>
-              <h2>План, после майстори.</h2>
-            </div>
-          </div>
-          <ol className="steps">
-            {steps.map((step) => (
-              <li key={step.num}>
-                <span>{step.num}</span>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="process-cta">
-            <Link className="btn btn-gold" to="/kontakti">
-              Запитване и оглед
-            </Link>
-          </div>
-        </div>
-      </section>
+      <ProcessPath cta />
     </>
   );
 }

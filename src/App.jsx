@@ -27,7 +27,7 @@ function ScrollToTop() {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, "")}>
       <ScrollToTop />
       <Navbar />
       <main>
@@ -42,7 +42,7 @@ export default function App() {
       </main>
       <Footer />
       <div className="callbar">
-        <a href={`tel:${phone}`}>Обади се · {phoneDisplay}</a>
+        <a href={`tel:${phone}`}>{phoneDisplay}</a>
         <Link to="/kontakti">Оглед</Link>
       </div>
     </BrowserRouter>
