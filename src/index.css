@@ -1604,6 +1604,8 @@ h3 { margin: 0 0 8px; font-size: 22px; line-height: 1.25; }
   max-width: min(720px, 100%);
   margin: 0;
   color: white;
+  touch-action: pan-y;
+  user-select: none;
 }
 .lightbox img {
   width: auto;
@@ -1612,7 +1614,9 @@ h3 { margin: 0 0 8px; font-size: 22px; line-height: 1.25; }
   margin-inline: auto;
   object-fit: contain;
   background: #111;
+  transition: transform 0.28s ease;
 }
+.lightbox figure.is-swiping img { transition: none; }
 .lightbox-caption {
   display: flex;
   align-items: flex-end;
@@ -2083,15 +2087,29 @@ a.reach-tile:hover {
   .objects { padding-bottom: 36px; }
   .objects h2 { font-size: 64px; }
   .objects-top { flex-direction: column; align-items: flex-start; gap: 10px; }
-  .reel { height: auto; display: flex; flex-direction: column; gap: 10px; }
+  .reel {
+    height: auto;
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .reel::-webkit-scrollbar { display: none; }
   .reel-main, .reel-bath, .reel-room {
     position: relative;
     top: auto;
     right: auto;
     bottom: auto;
     left: auto;
-    width: 100%;
-    height: 230px;
+    flex: none;
+    width: 86%;
+    height: 260px;
+    scroll-snap-align: start;
   }
   .reel-main { height: 280px; }
   .reel-main::after { display: none; }

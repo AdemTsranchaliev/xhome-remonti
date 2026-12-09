@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import FaqList from "../components/FaqList";
 import ProcessPath from "../components/ProcessPath";
-import { media, owner, phone, phoneDisplay, projects, reviews, services } from "../data";
+import { media, phone, phoneDisplay, projects, reviews, services } from "../data";
 
 const ticker = ["Пловдив", "Пазарджик", "Пещера", "Панагюрище", "До ключ"];
 const showcase = [
@@ -113,24 +113,6 @@ export default function Home() {
       </section>
 
       <ProcessPath />
-
-      <section className="owner">
-        <div className="wrap owner-bar">
-          <div>
-            <p className="eyebrow">Собственик</p>
-            <h2>{owner}</h2>
-          </div>
-          <p>Един отговорник за целия обект.</p>
-          <ul className="owner-points">
-            <li>Качество</li>
-            <li>Срок</li>
-            <li>Гаранция</li>
-          </ul>
-          <a className="owner-phone" href={`tel:${phone}`}>
-            {phoneDisplay}
-          </a>
-        </div>
-      </section>
 
       <section className="compact">
         <div className="wrap">

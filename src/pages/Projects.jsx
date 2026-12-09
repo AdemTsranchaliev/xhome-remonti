@@ -13,6 +13,8 @@ export default function Projects() {
   const [filter, setFilter] = useState("Всички");
   const [active, setActive] = useState(null);
   const closeRef = useRef(null);
+  const swipe = useRef(null);
+  const [drag, setDrag] = useState(0);
 
   useEffect(() => {
     document.title = "Проекти — X HOME";
@@ -60,6 +62,30 @@ export default function Projects() {
     if (visible.length < 2 || activeIndex < 0) return;
     const next = (activeIndex + direction + visible.length) % visible.length;
     setActive(visible[next]);
+  }
+
+  function onSwipeStart(event) {
+    if (event.target.closest("button") || visible.length < 2) return;
+    swipe.current = { x: event.clientX, y: event.clientY, id: event.pointerId };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+
+  function onSwipeMove(event) {
+    if (!swipe.current || swipe.current.id !== event.pointerId) return;
+    const dx = event.clientX - swipe.current.x;
+    const dy = event.clientY - swipe.current.y;
+    if (Math.abs(dy) > Math.abs(dx)) return;
+    setDrag(dx);
+  }
+
+  function onSwipeEnd(event) {
+    if (!swipe.current || swipe.current.id !== event.pointerId) return;
+    const dx = event.clientX - swipe.current.x;
+    const dy = event.clientY - swipe.current.y;
+    swipe.current = null;
+    setDrag(0);
+    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy)) return;
+    step(dx < 0 ? 1 : -1);
   }
 
   return (
@@ -165,8 +191,19 @@ export default function Projects() {
           <button ref={closeRef} type="button" className="lightbox-close" aria-label="Затвори" onClick={() => setActive(null)}>
             ×
           </button>
-          <figure>
-            <img src={active.image} alt={active.title} />
+          <figure
+            className={drag ? "is-swiping" : ""}
+            onPointerDown={onSwipeStart}
+            onPointerMove={onSwipeMove}
+            onPointerUp={onSwipeEnd}
+            onPointerCancel={onSwipeEnd}
+          >
+            <img
+              src={active.image}
+              alt={active.title}
+              style={drag ? { transform: `translateX(${drag}px)` } : undefined}
+              draggable="false"
+            />
             <figcaption className="lightbox-caption">
               <div>
                 <small>
